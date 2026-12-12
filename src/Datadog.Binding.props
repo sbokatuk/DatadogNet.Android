@@ -290,22 +290,20 @@
   <!--
     dd-sdk-android publishes its test fixtures as a second Gradle variant of the same module, and
     Gradle flattens both variants into one .pom. The result is that the .pom for core, internal,
-    rum, trace and others declares JUnit 5, Mockito, AssertJ, Elmyr, kotlin-reflect and a
-    'dd-sdk-android.tools:unit:unspecified' at runtime scope - a coordinate that does not resolve
-    anywhere, because it never left Datadog's own build.
+    rum, trace and others declares test libraries such as JUnit, Mockito, AssertJ and Elmyr
+    at runtime scope.
 
     The .module (Gradle module metadata) has the truth: the releaseVariantReleaseRuntimePublication
     variant lists only the real dependencies, and that is what each project below declares. Java
     dependency verification reads the .pom, though, so without these the build fails demanding a
     NuGet binding for JUnit.
 
-    Verified against the 3.12.1 .module; recheck on upgrade, since dropping an entry that upstream
+    Verified against the 3.17.0 .module; recheck on upgrade, since dropping an entry that upstream
     stops shipping is how a real missing dependency would get silently ignored.
   -->
   <ItemGroup>
     <AndroidIgnoredJavaDependency Include="org.junit.platform:junit-platform-launcher:1.9.3" />
     <AndroidIgnoredJavaDependency Include="org.junit.jupiter:junit-jupiter:5.9.3" />
-    <AndroidIgnoredJavaDependency Include="org.junit.vintage:junit-vintage-engine:5.9.3" />
     <AndroidIgnoredJavaDependency Include="org.mockito:mockito-junit-jupiter:5.4.0" />
     <AndroidIgnoredJavaDependency Include="org.mockito.kotlin:mockito-kotlin:5.1.0" />
     <AndroidIgnoredJavaDependency Include="org.assertj:assertj-core:3.27.7" />
@@ -313,8 +311,6 @@
     <AndroidIgnoredJavaDependency Include="com.github.xgouchet.Elmyr:inject:1.3.1" />
     <AndroidIgnoredJavaDependency Include="com.github.xgouchet.Elmyr:junit5:1.3.1" />
     <AndroidIgnoredJavaDependency Include="com.github.xgouchet.Elmyr:jvm:1.3.1" />
-    <AndroidIgnoredJavaDependency Include="org.jetbrains.kotlin:kotlin-reflect:2.0.21" />
-    <AndroidIgnoredJavaDependency Include="dd-sdk-android.tools:unit:unspecified" />
   </ItemGroup>
 
   <!--

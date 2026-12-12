@@ -14,7 +14,9 @@ Logs	dd-sdk-android-logs	Core,Internal
 TraceApi	dd-sdk-android-trace-api	Core,Internal
 TraceInternal	dd-sdk-android-trace-internal	Core,Internal,TraceApi
 Trace	dd-sdk-android-trace	Core,Internal,TraceApi,TraceInternal
-RUM	dd-sdk-android-rum	Core,Internal
+RUMInternal	dd-sdk-android-rum-internal	Core,Internal
+RUMPrelaunch	dd-sdk-android-rum-prelaunch	RUMInternal
+RUM	dd-sdk-android-rum	Core,Internal,RUMInternal
 SessionReplay	dd-sdk-android-session-replay	Core,Internal
 SessionReplayMaterial	dd-sdk-android-session-replay-material	SessionReplay
 SessionReplayCompose	dd-sdk-android-session-replay-compose	SessionReplay,Internal

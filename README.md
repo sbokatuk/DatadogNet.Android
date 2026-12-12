@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/DatadogNet.RUM.Android?label=nuget)](https://www.nuget.org/packages/DatadogNet.RUM.Android)
 [![release](https://github.com/sbokatuk/DatadogNet.Android/actions/workflows/release.yml/badge.svg)](https://github.com/sbokatuk/DatadogNet.Android/actions/workflows/release.yml)
 [![Targets: net8.0 | net9.0 | net10.0](https://img.shields.io/badge/targets-net8.0%20%7C%20net9.0%20%7C%20net10.0-512BD4)](#packages)
-[![dd-sdk-android 3.12.1](https://img.shields.io/badge/dd--sdk--android-3.12.1-632CA6)](https://github.com/DataDog/dd-sdk-android/releases/tag/3.12.1)
+[![dd-sdk-android 3.17.0](https://img.shields.io/badge/dd--sdk--android-3.17.0-632CA6)](https://github.com/DataDog/dd-sdk-android/releases/tag/3.17.0)
 [![Licence: MIT AND Apache-2.0](https://img.shields.io/badge/licence-MIT%20AND%20Apache--2.0-green)](#licence)
 
 .NET for Android and .NET MAUI bindings for the native
@@ -57,7 +57,9 @@ packaging change while the native artifacts stay put.
 
 | Package | Wraps | Depends on | What it is for |
 | --- | --- | --- | --- |
-| **`DatadogNet.RUM.Android`** | `dd-sdk-android-rum` | Core, Internal | **The usual starting point.** Real User Monitoring — views, actions, resources, errors, long tasks and mobile vitals. |
+| `DatadogNet.RUMInternal.Android` | `dd-sdk-android-rum-internal` | Core, Internal | Shared startup detection used by RUM and its pre-launch provider. |
+| `DatadogNet.RUMPrelaunch.Android` | `dd-sdk-android-rum-prelaunch` | RUMInternal | Optional. Adds Datadog’s launch timing content provider to the app manifest. |
+| **`DatadogNet.RUM.Android`** | `dd-sdk-android-rum` | Core, Internal, RUMInternal | **The usual starting point.** Real User Monitoring — views, actions, resources, errors, long tasks and mobile vitals. |
 | `DatadogNet.Core.Android` | `dd-sdk-android-core` | Internal | SDK initialization, configuration, consent, user and account info. Every feature needs it. |
 | `DatadogNet.Internal.Android` | `dd-sdk-android-internal` | — | Shared foundation every other module is built on. |
 | `DatadogNet.Logs.Android` | `dd-sdk-android-logs` | Core, Internal | Log collection. |
@@ -74,8 +76,8 @@ packaging change while the native artifacts stay put.
 Most apps need one or two lines:
 
 ```xml
-<PackageReference Include="DatadogNet.RUM.Android" Version="3.12.1.4" />
-<PackageReference Include="DatadogNet.Logs.Android" Version="3.12.1.4" />
+<PackageReference Include="DatadogNet.RUM.Android" Version="3.17.0.1" />
+<PackageReference Include="DatadogNet.Logs.Android" Version="3.17.0.1" />
 ```
 
 `DatadogNet.Core.Android` arrives transitively — you rarely reference it directly, though you will
@@ -89,7 +91,7 @@ Most apps need one or two lines:
 **Target frameworks**: `net8.0-android34.0`, `net9.0-android35.0`, `net10.0-android36.0` — except
 `DatadogNet.SessionReplayCompose.Android`, which is net9/net10 only. Compose's last net8 build pins
 an AndroidX `SavedState` old enough to collide with what a MAUI app resolves, and holding the whole
-repository back to match would have broken MAUI consumers of all thirteen packages to keep net8 for
+repository back to match would have broken MAUI consumers of all fifteen packages to keep net8 for
 the one that needs Compose.
 
 **Minimum API level**: **23** (Android 6.0) — dd-sdk-android 3.x raised its own floor from 21.
@@ -109,7 +111,7 @@ the one that needs Compose.
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="DatadogNet.RUM.Android" Version="3.12.1.4" />
+  <PackageReference Include="DatadogNet.RUM.Android" Version="3.17.0.1" />
 </ItemGroup>
 ```
 
@@ -122,7 +124,7 @@ Windows head does not try to restore them:
 
 ```xml
 <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
-  <PackageReference Include="DatadogNet.RUM.Android" Version="3.12.1.4" />
+  <PackageReference Include="DatadogNet.RUM.Android" Version="3.17.0.1" />
 </ItemGroup>
 ```
 
@@ -377,7 +379,7 @@ you must pass every argument.
 ## How this repository works
 
 ```
-Maven Central: com.datadoghq:dd-sdk-android-*:3.12.1
+Maven Central: com.datadoghq:dd-sdk-android-*:3.17.0
         │  @(AndroidMavenLibrary) — resolves the .aar and its .pom, cached under
         │  ~/.cache/dotnet-android/MavenCacheDirectory
         ▼
@@ -417,7 +419,7 @@ dexed twice and fail the consuming app's build.
 | Path | What |
 | --- | --- |
 | `src/DatadogNet.*.Android/` | One binding project per module. `Transforms/Metadata.xml` is committed and explains every rule. |
-| `src/Datadog.Binding.props` | Everything the thirteen projects share, so each `.csproj` is its identity and its dependencies. |
+| `src/Datadog.Binding.props` | Everything the binding projects share, so each `.csproj` is its identity and its dependencies. |
 | `src/DatadogNet.*/Additions/` | The hand-written [convenience API](#convenience-api). |
 | `build/packages.tsv` | The package set. The build script, both workflows and the tests all read it. |
 | `build/` | Pack and merge scripts. |
@@ -440,14 +442,14 @@ Requires the .NET 9 and .NET 10 SDKs with the `android` workload, a JDK, and the
 platforms 34, 35 and 36.
 
 ```bash
-./build/BuildNugets.sh          # packs all thirteen into artifacts/
+./build/BuildNugets.sh          # packs all fifteen into artifacts/
 dotnet test tests/DatadogNet.Android.PackageTests
 ```
 
 Run the on-emulator smoke tests against the packed packages, with an emulator already booted:
 
 ```bash
-./.github/scripts/run-emulator-tests.sh 3.12.1.4 net9.0-android35.0
+./.github/scripts/run-emulator-tests.sh 3.17.0.1 net9.0-android35.0
 ```
 
 Build and run the sample:
@@ -518,7 +520,7 @@ project — the build script, the workflows and the package tests all follow fro
 
 ## Releasing
 
-Tag it. `v3.12.1.4` builds, tests, publishes all thirteen packages to nuget.org via trusted
+Tag it. `v3.17.0.1` builds, tests, publishes all fifteen packages to nuget.org via trusted
 publishing, and creates a GitHub release. The tag drives which native SDK is bound, so an older
 line can be released by tagging it.
 

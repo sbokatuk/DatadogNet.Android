@@ -48,11 +48,12 @@ public class PackageLayoutTests
                 $"{Packages.PackageId(name)} ships no {spec.Artifact} .aar for {tfm}. " +
                 "Was the artifact resolved on this target framework?");
 
-            // The smallest real module here is dd-sdk-android-session-replay-material at ~21 KB;
-            // an .aar with no classes.jar is a couple of kilobytes.
-            Assert.True(
-                aar!.Length > 10_000,
-                $"'{aar.FullName}' is only {aar.Length} bytes, which is too small to be the real module.");
+            // The prelaunch provider fits in a 3 KB AAR. Inspect the nested bytecode
+            // so that small valid modules pass and manifest-only AARs fail.
+            using var nativeArchive = new ZipArchive(aar!.Open(), ZipArchiveMode.Read);
+            var classes = Assert.Single(nativeArchive.Entries, entry => entry.FullName == "classes.jar");
+            using var bytecode = new ZipArchive(classes.Open(), ZipArchiveMode.Read);
+            Assert.Contains(bytecode.Entries, entry => entry.FullName.EndsWith(".class", StringComparison.Ordinal));
         }
     }
 

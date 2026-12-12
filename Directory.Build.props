@@ -10,18 +10,18 @@
       packaging change while the native artifacts stay put.
 
       Every dd-sdk-android module is published in lock-step at one version, so a single property
-      covers all thirteen packages - unlike the Gradle plugin, which versions independently and is
+      covers all SDK packages - unlike the Gradle plugin, which versions independently and is
       not bound here at all.
     -->
-    <DatadogNativeVersion>3.12.1</DatadogNativeVersion>
-    <DatadogBindingRevision>4</DatadogBindingRevision>
+    <DatadogNativeVersion>3.17.0</DatadogNativeVersion>
+    <DatadogBindingRevision>1</DatadogBindingRevision>
     <VersionPrefix>$(DatadogNativeVersion).$(DatadogBindingRevision)</VersionPrefix>
 
   </PropertyGroup>
 
   <!--
     Versions of the third-party binding packages that supply the Java types dd-sdk-android's .aar
-    files link against. Declared once here because several are shared by many of the thirteen
+    files link against. Declared once here because several are shared by many of the fifteen
     projects, and a set that disagreed between packages would resolve to whichever NuGet happened
     to pick - AndroidX in particular must be internally consistent or the app fails to dex.
 
@@ -45,9 +45,9 @@
 
     OkHttp carries a second constraint. Datadog's public API exposes okhttp3 types directly -
     Configuration.Builder.setProxy takes an okhttp3.Authenticator, TracingInterceptor extends
-    okhttp3.Interceptor - and dd-sdk-android 3.12.1 is compiled against 4.12.0. Square.OkHttp3 5.x
-    binds OkHttp 5, whose Interceptor/EventListener surface changed, so it stays on the 4.12.0
-    binding that matches what upstream actually built against, regardless of net8.
+    okhttp3.Interceptor. The 3.17 SDK requires okhttp 4.12.1, for which there is no
+    Square.OkHttp3 binding on NuGet. 5.3.0 provides the Android implementation and
+    includes assets compatible with this repository's net8.0-android34.0 target.
   -->
   <PropertyGroup>
     <!--
@@ -65,7 +65,7 @@
       Kotlin 2.4, and asking for 2.2.21 alongside it is a package downgrade rather than a floor.
     -->
     <KotlinStdLibVersionCurrent>2.4.0.1</KotlinStdLibVersionCurrent>
-    <OkHttpVersion>4.12.0.10</OkHttpVersion>
+    <OkHttpVersion>5.3.0</OkHttpVersion>
     <GsonVersion>2.13.2</GsonVersion>
     <AndroidXAnnotationVersion>1.9.1.5</AndroidXAnnotationVersion>
     <AndroidXCollectionVersion>1.5.0.3</AndroidXCollectionVersion>
@@ -90,7 +90,7 @@
       dex duplicate androidx.savedstate classes. Holding Compose back to keep net8 broke every MAUI
       consumer of every package, to keep net8 for the one package that needs Compose.
 
-      So DatadogNet.SessionReplayCompose.Android drops net8 instead, and the other twelve packages
+      So DatadogNet.SessionReplayCompose.Android drops net8 instead, and the other fourteen packages
       keep it. Only that package references these.
     -->
     <AndroidXComposeVersion>1.11.4</AndroidXComposeVersion>
