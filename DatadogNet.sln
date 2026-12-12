@@ -37,6 +37,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatadogNet.Android.PackageT
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatadogNet.Android.DeviceTests", "tests\DatadogNet.Android.DeviceTests\DatadogNet.Android.DeviceTests.csproj", "{83158D4D-3DD4-4DDB-9C8D-33DDEC8B5430}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatadogNet.RUMInternal.Android", "src\DatadogNet.RUMInternal.Android\DatadogNet.RUMInternal.Android.csproj", "{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatadogNet.RUMPrelaunch.Android", "src\DatadogNet.RUMPrelaunch.Android\DatadogNet.RUMPrelaunch.Android.csproj", "{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -227,6 +231,30 @@ Global
 		{83158D4D-3DD4-4DDB-9C8D-33DDEC8B5430}.Release|x64.Build.0 = Release|Any CPU
 		{83158D4D-3DD4-4DDB-9C8D-33DDEC8B5430}.Release|x86.ActiveCfg = Release|Any CPU
 		{83158D4D-3DD4-4DDB-9C8D-33DDEC8B5430}.Release|x86.Build.0 = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|x64.Build.0 = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Debug|x86.Build.0 = Debug|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|x64.ActiveCfg = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|x64.Build.0 = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|x86.ActiveCfg = Release|Any CPU
+		{EDEA0E92-526B-4EBF-A20C-CCA51048FE7C}.Release|x86.Build.0 = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|x64.Build.0 = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Debug|x86.Build.0 = Debug|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|x64.ActiveCfg = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|x64.Build.0 = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|x86.ActiveCfg = Release|Any CPU
+		{DC1FC48A-7A25-49F4-8746-9B99DFA192BD}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

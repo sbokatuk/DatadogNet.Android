@@ -138,6 +138,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="DatadogNet.RUMPrelaunch.Android" Version="$(DatadogPackageVersion)" />
     <PackageReference Include="DatadogNet.RUM.Android" Version="$(DatadogPackageVersion)" />
     <PackageReference Include="DatadogNet.Logs.Android" Version="$(DatadogPackageVersion)" />
     <PackageReference Include="DatadogNet.OkHttp.Android" Version="$(DatadogPackageVersion)" />

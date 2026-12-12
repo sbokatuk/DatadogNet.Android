@@ -54,7 +54,7 @@ public static class Packages
     /// <summary>
     /// Packages that ship their .aar without binding it, so their assembly is legitimately tiny.
     /// </summary>
-    public static readonly string[] ShipOnly = ["TraceInternal"];
+    public static readonly string[] ShipOnly = ["TraceInternal", "RUMInternal", "RUMPrelaunch"];
 
     /// <summary>
     /// Third-party Java libraries with no .NET binding, and the single package that embeds each.

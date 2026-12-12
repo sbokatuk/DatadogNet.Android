@@ -107,6 +107,15 @@ EOF
 -keep class com.datadog.android.trace.GlobalDatadogTracer { *; }
 EOF
     ;;
+    RUMInternal) cat <<'EOF'
+# The startup infrastructure is reached from RUM and the pre-launch provider.
+EOF
+    ;;
+    RUMPrelaunch) cat <<'EOF'
+# Android instantiates the provider declared by the pre-launch AAR's manifest.
+-keep class com.datadog.android.rum.prelaunch.AppLaunchCollectorProvider { public <init>(); }
+EOF
+    ;;
     RUM) cat <<'EOF'
 # RumMonitor is the interface behind GlobalRumMonitor.get(); C# drives every view, action,
 # resource and error through it. The view-tracking strategies are constructed by the app in

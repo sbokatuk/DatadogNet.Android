@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Xamarin.AndroidX.Collection" Version="$(AndroidXCollectionVersion)" />
     <PackageReference Include="Square.OkHttp3" Version="$(OkHttpVersion)" />
     <PackageReference Include="GoogleGson" Version="$(GsonVersion)" />
     <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="$(AndroidXAppCompatVersion)" />

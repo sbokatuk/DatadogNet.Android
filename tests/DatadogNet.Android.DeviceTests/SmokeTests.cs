@@ -126,6 +126,7 @@ public static class SmokeTests
 #endif
             "com.datadog.android.ndk.NdkCrashReports",
             "com.datadog.android.webview.WebViewTracking",
+            "com.datadog.android.rum.prelaunch.AppLaunchCollectorProvider",
             "com.datadog.android.okhttp.DatadogInterceptor",
 #if !DATADOG_SHRUNK
             // The two libraries with no .NET binding, embedded as plain Java. Their absence is
